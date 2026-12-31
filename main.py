@@ -10,6 +10,8 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from webserver import keep_alive
+
 # ---------- Settings ----------
 BANNED_WORDS = {"badword1", "badword2"}  # replace with your own
 BLOCK_INVITES = True
@@ -285,4 +287,5 @@ async def on_app_error(interaction: discord.Interaction, error: app_commands.App
 token = os.getenv("DT")
 if not token:
     raise SystemExit("Set the DISCORD_TOKEN environment variable first.")
+keep_alive()
 bot.run(token)
